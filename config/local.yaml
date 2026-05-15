@@ -1,0 +1,11 @@
+env: "local"
+
+db:
+  host: "localhost"
+  port: 3306
+  user: "root"
+  password: "root"
+  name: "url_shortener"
+
+http_server:
+  address: ":8080"

@@ -1,0 +1,54 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build outputs
+bin/
+dist/
+build/
+tmp/
+*.exe
+url-shortener
+
+# Go-specific
+vendor/
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Logs
+*.log
+logs/
+
+# Docs (not needed at runtime)
+*.md
+docs/
+
+# CI / GitHub
+.github/
+.circleci/
+.gitlab-ci.yml
+
+# OS junk
+Thumbs.db

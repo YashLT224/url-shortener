@@ -1,0 +1,114 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: url-shortener-app
+    ports:
+      - "8080:8080"
+    environment:
+      - CONFIG_PATH=config/docker.yaml
+    depends_on:
+      - mysql
+    restart: on-failure
+
+  mysql:
+    image: mysql:8.0
+    container_name: url-shortener-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: url_shortener
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./migrations:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+
+
+
+
+
+# another example of docker-compose.yml
+
+# services:
+#   mysql:
+#     image: mysql:8
+#     container_name: url-shortener-db
+#     restart: unless-stopped
+#     environment:
+#       MYSQL_ROOT_PASSWORD: root
+#       MYSQL_DATABASE: url_shortener
+#     ports:
+#       - "3306:3306"
+#     volumes:
+#       - mysql-data:/var/lib/mysql
+#       - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+#     healthcheck:
+#       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+#       interval: 5s
+#       timeout: 3s
+#       retries: 10
+
+#   app:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile
+#     container_name: url-shortener-app
+#     restart: unless-stopped
+#     depends_on:
+#       mysql:
+#         condition: service_healthy
+#     ports:
+#       - "8080:8080"
+#     environment:
+#       CONFIG_PATH: /app/config/local.yaml
+
+# volumes:
+#   mysql-data:
+
+
+
+
+
+# ec2 version docker-compose.yml
+# version: "3.8"
+
+# services:
+#   app:
+#     image: yashlt224/url-shortener:latest
+#     container_name: url-shortener-app
+#     ports:
+#       - "8080:8080"
+#     environment:
+#       - CONFIG_PATH=config/docker.yaml
+#     env_file:
+#       - .env
+#     depends_on:
+#       - mysql
+#     restart: on-failure
+
+#   mysql:
+#     image: mysql:8.0
+#     container_name: url-shortener-db
+#     environment:
+#       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+#       MYSQL_DATABASE: ${MYSQL_DATABASE}
+#     ports:
+#       - "3306:3306"
+#     volumes:
+#       - mysql_data:/var/lib/mysql
+#     restart: unless-stopped
+
+# volumes:
+#   mysql_data:
+
+
+
+
+
+ 

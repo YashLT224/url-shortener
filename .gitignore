@@ -1,0 +1,32 @@
+# Binaries (compiled output, not source dirs)
+bin/
+dist/
+*.exe
+/url-shortener
+
+# Go test / coverage
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# OS junk
+Thumbs.db
